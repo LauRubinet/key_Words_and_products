@@ -1,0 +1,54 @@
+# Archivo que jala data/raw_data.csv y data/data_dictionary.csv desde Google Sheets,
+# valida que los CSV descargados no vengan vacíos ni con páginas de error HTML
+# y hace commit/push al repositorio solo cuando detecta cambios.
+
+name: Sync Google Sheets to CSV
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Cada hora en punto (UTC)
+  workflow_dispatch:      # Permite ejecutarlo manualmente desde GitHub
+
+permissions:
+  contents: write         # Necesario para hacer commit y push al repositorio
+
+jobs:
+  export-csvs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download raw_data and data_dictionary CSVs
+        env:
+          RAW_DATA_CSV_URL: ${{ secrets.RAW_DATA_CSV_URL }}
+          DATA_DICTIONARY_CSV_URL: ${{ secrets.DATA_DICTIONARY_CSV_URL }}
+        run: |
+          mkdir -p data
+          curl -fsSL "$RAW_DATA_CSV_URL" -o data/raw_data.csv
+          curl -fsSL "$DATA_DICTIONARY_CSV_URL" -o data/data_dictionary.csv
+
+      - name: Verify CSV files are non-empty and not HTML error pages
+        run: |
+          for file in data/raw_data.csv data/data_dictionary.csv; do
+            if [ ! -s "$file" ]; then
+              echo "Error: $file está vacío."
+              exit 1
+            fi
+            if grep -qiE "<!doctype html|<html" "$file"; then
+              echo "Error: $file contiene HTML en lugar de CSV. Revisa si la pestaña está publicada en la web."
+              exit 1
+            fi
+          done
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw_data.csv data/data_dictionary.csv
+          if git diff --staged --quiet; then
+            echo "Sin cambios en raw_data.csv ni en data_dictionary.csv."
+          else
+            git commit -m "chore(data): sync raw_data.csv and data_dictionary.csv"
+            git push
+          fi
