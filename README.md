@@ -13,6 +13,7 @@ Este repositorio almacena las exportaciones versionadas de datos crudos y del di
 │   └── workflows/
 │       └── sync-sheets.yml     # Descarga los CSV desde Google Sheets y publica cambios
 ├── data/
-│   ├── raw_data.csv            # Datos capturados por el equipo (exportado de la pestaña "raw_data")
-│   └── data_dictionary.csv     # Definición de columnas y reglas (exportado de la pestaña "data_dictionary")
+│   ├── data_dictionary.csv     # Definición de columnas y reglas (exportado de la pestaña "data_dictionary")
+│   └── raw_data.csv            # Datos capturados por el equipo (exportado de la pestaña "raw_data")
 └── README.md                   # Documentación del proyecto
+```
