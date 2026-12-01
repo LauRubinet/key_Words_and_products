@@ -12,14 +12,14 @@ with open(CSV_FILE, "r", encoding="utf-8-sig", newline="") as file:
 
 # Identificar la columna contributors
 column = next(
-    (name for name in ["competitor", "competidor"]
+    (name for name in ["contributors", "contribuidores"]
      if name in (reader.fieldnames or [])),
     None
 )
 
 if column is None:
     raise ValueError(
-        "No se encontró la columna competitor ni competidor."
+        "No se encontró la columna contributors ni contribuidores."
     )
 
 # Excluir la fila del diccionario de columnas
