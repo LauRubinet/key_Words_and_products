@@ -68,7 +68,7 @@ ax.barh(
 ax.set_xlim(0, total)
 ax.set_xlabel("Número de registros")
 ax.set_title(
-    f"Estado de captura de contributors: {porcentaje:.1f}%"
+    f"Estado de captura de contribuidores: {porcentaje:.1f}%"
 )
 
 # Mostrar cantidad capturada
