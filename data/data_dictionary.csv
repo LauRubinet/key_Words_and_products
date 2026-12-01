@@ -1,12 +1,19 @@
-colum_name,data_type,allowed_values,description,example
-affinity_group,text,"ver pestaña ""catalog"" columna E","Agrupación temática amplia basada en tu lista agrupada
+colum_name,,data_type,allowed_values,description,example
+affinity_group,grupo_de_afinidad,text,"ver pestaña ""catalog"" columna E","Agrupación temática amplia basada en tu lista agrupada
 Este agrupa considerando temática o familia comercial/técnica. En un análisis de datos —por ejemplo, en catálogo, SEO, inventario o segmentación de clientes—, tener una sola columna de agrupación suele mezclar cosas que se comportan distinto
 [4 grupos al 2026-11-27]","categorias-generales-y-fabricacion, plasticos-de-ingenieria-placas-y-resinas, hules-elastomeros-y-sellos, piezas-y-aplicaciones-de-acrilico-policarbonato"
-entity_type,text,"ver pestaña ""catalog"" columna G","Naturaleza específica o rol del registro      
+entity_type,tipo_de_entidad,text,"ver pestaña ""catalog"" columna G","Naturaleza específica o rol del registro      
 Este clasifica qué es exactamente el registro en sí (si es un material base, una placa/perfil, un sello, un proceso o una pieza ya fabricada). Ayuda para cuando se tenga que procesar su información. Por ejemplo Evita mezclar materia prima con producto terminado: Dentro del mismo grupo_afinidad (hules-elastomeros-y-sellos), nitrilo o viton son materiales/elastómeros, mientras que empaques, orings, retenes y chevrones son componentes o sellos fabricados con esos materiales. 
 [7 tipos al al 2026-11-27]","categoria-general, proceso-o-servicio, material-o-polimero, placa-o-perfil, elastomero-o-hule, sello-o-empaque, pieza-o-aplicacion"
-item,text,"ver pestaña ""catalog"" columna I","Responde a criterios de busqueda y productos relacionados con la empresa en el imaginario de las personas y su catálogo de productos. 
+item,artículo,text,"ver pestaña ""catalog"" columna I","Responde a criterios de busqueda y productos relacionados con la empresa en el imaginario de las personas y su catálogo de productos. 
 [31 items al 2026-11-27]","plasticos-y-caucho, plasticos-y-hules-para-mantenimiento, plasticos-industriales, articulos-industriales-y-fabricacion, fabricacion-industrial, fabricacion-de-piezas-de-plastico, acrilico, placa-de-polietileno, polietileno-de-alta-densidad, placas-sanitarias, pvc, polipropileno, acetal, ptfe, resina-antiadherente-ptfe, perfiles-de-plastico, nitrilo, viton, silicon-industrial, poliuretano, epddm, empaques, empaques-industriales, orings, retenes, chevrones, piezas-de-acrilico, exhibidores-de-acrilico, pantallas-de-acrilico, protectores-de-acrilico, guardas-de-policarbonato"
-,,,,
-,,,Metodología,
-,,,"Facilita cruces y filtros en el análisis: Entre <entity_type> puedes responder preguntas distintas a las de <affinity_group>, como ¿cuántos registros son procesos/servicios frente a materiales o piezas? sin depender de cómo se llamen las secciones de grupo que responde más a criterios de negocio.  Se puede eliminar o quitar alguna de estas dos dependiendo el área a la que se reporte pero conviene tenerla por trazabilidad o tener una tabla de consulta.",
+contributors,contribuidores,,,,
+search_query_or_phrase,consulta_o_frase_de_búsqueda,,,,
+search_engine,buscador_web,,,"Seleccionados del catálogo (Firefox, Google, Opera, Brave)",
+date,fecha,,,,
+time,hora,,,,
+competitor,competidor,,,,
+web_page_description,descripcion_de_página ,,,,
+key_words_1,palabras_clave_1,,,,
+key_words_2,palabras_clave_2,,,,
+key_words_3,palabras_clave_3,,,,
