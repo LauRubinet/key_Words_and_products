@@ -51,14 +51,14 @@ porcentaje = (capturados / total) * 100
 fig, ax = plt.subplots(figsize=(9, 3.5))
 
 ax.barh(
-    ["Estado de captura"],
+    ["Gráfica del progreso de captura"],
     [capturados],
     color="#16A36A",
     label="Capturados"
 )
 
 ax.barh(
-    ["Estado de captura"],
+    ["Gráfica del progreso de captura"],
     [pendientes],
     left=[capturados],
     color="#DCE2E8",
@@ -68,7 +68,7 @@ ax.barh(
 ax.set_xlim(0, total)
 ax.set_xlabel("Número de registros")
 ax.set_title(
-    f"Estado de captura de contribuidores: {porcentaje:.1f}%"
+    f"Progreso de captura de contribuidores: {porcentaje:.1f}%"
 )
 
 # Mostrar cantidad capturada
@@ -121,7 +121,7 @@ plt.savefig(
 plt.close()
 
 # Reportar resultados en GitHub Actions
-print("===== ESTADO DE CAPTURA =====")
+print("===== PROGRESO DE CAPTURA =====")
 print(f"Columna analizada: {column}")
 print(f"Total de registros: {total}")
 print(f"Capturados: {capturados}")
