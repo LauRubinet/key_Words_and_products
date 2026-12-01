@@ -40,8 +40,48 @@ jobs:
               exit 1
             fi
           done
+      
+      # Instalar Matplotlib
+      - name: Install Python dependencies
+        run: |
+          python -m pip install matplotlib
 
-      - name: Commit and push if changed
+      # Generar gráfica de captura
+      - name: Generate capture chart
+        run: |
+          python .github/scripts/generate_capture_chart.py
+
+      # Publicar gráfica en GitHub Wiki
+      - name: Publish chart to GitHub Wiki
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          git clone "https://x-access-token:${WIKI_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+
+          cp estado-captura.png wiki/estado-captura.png
+
+          cat > wiki/Estado-de-captura.md <<'EOF'
+          # Estado de captura de registros
+
+          Esta gráfica muestra el avance de captura de artículos
+          registrados en Google Sheets.
+
+          ![Estado de captura](estado-captura.png)
+          EOF
+
+          git -C wiki config user.name "github-actions[bot]"
+          git -C wiki config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git -C wiki add estado-captura.png Estado-de-captura.md
+
+          if git -C wiki diff --staged --quiet; then
+            echo "La gráfica no presenta cambios."
+          else
+            git -C wiki commit -m "chore: update capture status chart"
+            git -C wiki push
+          fi
+      
+      - name: Commit and push if changed     #inicio del commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
